@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرسشنامه رضایت والدین – رستا آکادمی</title>
+<style>
+  :root { --brand: #2d4a3e; --brand-dark: #213830; --bg: #eee8e0; --surface: #faf7f3; --border: #cec5b8; --text: #222; --muted: #666; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px; direction: rtl; }
+  .container { max-width: 680px; margin: 0 auto; background: var(--surface); border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.10); overflow: hidden; }
+  .header { background: var(--brand); padding: 28px 36px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .header-text h1 { font-size: 20px; font-weight: 600; color: var(--bg); margin-bottom: 4px; }
+  .header-text p { font-size: 13px; color: #b8cec5; line-height: 1.8; }
+  .admin-btn { background: rgba(238,232,224,0.15); border: 1px solid rgba(238,232,224,0.35); color: var(--bg); border-radius: 8px; padding: 7px 14px; font-size: 12px; cursor: pointer; font-family: Tahoma; white-space: nowrap; flex-shrink: 0; }
+  .admin-btn:hover { background: rgba(238,232,224,0.28); }
+  .body { padding: 32px 36px; }
+  .section { margin-bottom: 36px; }
+  .section-title { font-size: 13px; font-weight: 600; color: var(--brand); border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 20px; }
+  .question { margin-bottom: 22px; }
+  .question label { font-size: 14px; color: #333; display: block; margin-bottom: 10px; line-height: 1.8; }
+  .scale { display: flex; flex-direction: row-reverse; gap: 8px; flex-wrap: wrap; }
+  .scale button { border: 1.5px solid var(--border); background: #fff; border-radius: 6px; padding: 8px 0; width: 52px; font-size: 13px; cursor: pointer; color: #555; transition: background 0.15s, border-color 0.15s, color 0.15s; font-family: Tahoma; }
+  .scale button:hover { border-color: var(--brand); color: var(--brand); }
+  .scale button.selected { background: var(--brand); border-color: var(--brand); color: var(--bg); }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: #999; margin-top: 5px; }
+  textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 12px; font-size: 14px; font-family: Tahoma; color: #333; resize: vertical; min-height: 90px; outline: none; transition: border-color 0.15s; direction: rtl; background: #fff; }
+  textarea:focus { border-color: var(--brand); }
+  .info-row { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .info-field { flex: 1; min-width: 180px; }
+  .info-field label { font-size: 13px; color: #555; display: block; margin-bottom: 6px; font-weight: 500; }
+  .info-field select { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: Tahoma; color: #333; outline: none; background: #fff; transition: border-color 0.15s; direction: rtl; }
+  .info-field select:focus { border-color: var(--brand); }
+  .submit-area { padding: 0 36px 36px; }
+  .submit-btn { width: 100%; background: var(--brand); color: var(--bg); border: none; border-radius: 8px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s; font-family: Tahoma; }
+  .submit-btn:hover { background: var(--brand-dark); }
+  .thank-you { display: none; text-align: center; padding: 56px 36px; }
+  .thank-you .icon { font-size: 52px; margin-bottom: 16px; }
+  .thank-you h2 { font-size: 22px; color: var(--brand); margin-bottom: 10px; }
+  .thank-you p { font-size: 15px; color: var(--muted); line-height: 1.8; }
+  .required { color: #8b3a3a; margin-right: 2px; }
+
+  #login-overlay { display: none; position: fixed; inset: 0; background: rgba(45,74,62,0.55); z-index: 100; align-items: center; justify-content: center; }
+  #login-overlay.active { display: flex; }
+  .login-box { background: var(--surface); border-radius: 12px; padding: 32px; width: 300px; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+  .login-box h3 { font-size: 16px; color: var(--brand); margin-bottom: 20px; }
+  .login-box input { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: Tahoma; outline: none; margin-bottom: 12px; direction: ltr; text-align: center; background: #fff; }
+  .login-box input:focus { border-color: var(--brand); }
+  .login-go { width: 100%; background: var(--brand); color: var(--bg); border: none; border-radius: 8px; padding: 11px; font-size: 14px; cursor: pointer; font-family: Tahoma; margin-bottom: 8px; }
+  .login-go:hover { background: var(--brand-dark); }
+  .cancel-btn { width: 100%; background: var(--bg); color: #555; border: none; border-radius: 8px; padding: 11px; font-size: 14px; cursor: pointer; font-family: Tahoma; }
+  .login-error { color: #8b3a3a; font-size: 12px; margin-bottom: 8px; display: none; }
+
+  #admin-panel { display: none; }
+  .admin-header { background: var(--brand); color: var(--bg); padding: 22px 36px; display: flex; justify-content: space-between; align-items: center; }
+  .admin-header h2 { font-size: 17px; font-weight: 600; }
+  .back-btn { background: rgba(238,232,224,0.15); border: 1px solid rgba(238,232,224,0.35); color: var(--bg); border-radius: 8px; padding: 7px 14px; font-size: 12px; cursor: pointer; font-family: Tahoma; }
+  .back-btn:hover { background: rgba(238,232,224,0.28); }
+  .admin-body { padding: 28px 36px; background: var(--surface); }
+  .stats-row { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+  .stat-card { flex: 1; min-width: 120px; background: var(--bg); border-radius: 10px; padding: 16px; text-align: center; }
+  .stat-card .num { font-size: 28px; font-weight: 600; color: var(--brand); }
+  .stat-card .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .avg-section { margin-bottom: 28px; }
+  .avg-section h3 { font-size: 13px; font-weight: 600; color: var(--brand); margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  .avg-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .avg-label { font-size: 12px; color: #444; flex: 1; line-height: 1.5; }
+  .avg-bar-wrap { width: 120px; background: var(--border); border-radius: 20px; height: 8px; flex-shrink: 0; }
+  .avg-bar { background: var(--brand); border-radius: 20px; height: 8px; }
+  .avg-score { font-size: 13px; font-weight: 600; color: var(--brand); width: 28px; text-align: left; flex-shrink: 0; }
+  .responses-section h3 { font-size: 13px; font-weight: 600; color: var(--brand); margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  .response-card { border: 1.5px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; background: #fff; }
+  .response-meta { font-size: 12px; color: #888; margin-bottom: 10px; }
+  .response-scores { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .score-badge { background: var(--bg); border-radius: 6px; padding: 4px 10px; font-size: 12px; color: var(--brand); }
+  .response-comment { font-size: 13px; color: #444; background: var(--surface); border-radius: 8px; padding: 10px; line-height: 1.7; }
+  .no-data { text-align: center; padding: 40px; color: #aaa; font-size: 14px; }
+  .delete-btn { float: left; background: none; border: none; color: #ccc; cursor: pointer; font-size: 16px; padding: 0 4px; font-family: Tahoma; }
+  .delete-btn:hover { color: #8b3a3a; }
+</style>
+</head>
+<body>
+
+<div id="login-overlay">
+  <div class="login-box">
+    <h3>ورود به پنل مدیریت</h3>
+    <div class="login-error" id="login-error">رمز عبور اشتباه است</div>
+    <input type="password" id="pwd-input" placeholder="رمز عبور را وارد کنید" onkeydown="if(event.key==='Enter')doLogin()">
+    <button type="button" class="login-go" onclick="doLogin()">ورود</button>
+    <button type="button" class="cancel-btn" onclick="closeLogin()">انصراف</button>
+  </div>
+</div>
+
+<div id="survey-view">
+  <div class="container">
+    <div class="header">
+      <div class="header-text">
+        <h1>رستا آکادمی</h1>
+        <p>پرسشنامه رضایت والدین — تکمیل این پرسشنامه حدود ۳ تا ۵ دقیقه زمان می‌برد.</p>
+      </div>
+      <button class="admin-btn" type="button" onclick="openLogin()">پنل مدیریت</button>
+    </div>
+
+    <div id="survey-form">
+      <div class="body">
+        <div class="section">
+          <div class="section-title">اطلاعات پاسخ‌دهنده</div>
+          <div class="info-row">
+            <div class="info-field">
+              <label for="child-level">سطح فرزندتان <span class="required">*</span></label>
+              <select id="child-level">
+                <option value="">انتخاب کنید</option>
+                <option>مقدماتی (A1–A2)</option>
+                <option>پایه (A2–B1)</option>
+                <option>متوسط (B1–B2)</option>
+                <option>فوق متوسط (B2–C1)</option>
+                <option>پیشرفته (C1–C2)</option>
+              </select>
+            </div>
+            <div class="info-field">
+              <label for="duration">مدت ثبت‌نام <span class="required">*</span></label>
+              <select id="duration">
+                <option value="">انتخاب کنید</option>
+                <option>کمتر از ۳ ماه</option>
+                <option>۳ تا ۶ ماه</option>
+                <option>۶ تا ۱۲ ماه</option>
+                <option>بیش از ۱ سال</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">۱. کیفیت تدریس</div>
+          <div class="question"><label>معلمان دانش کافی دارند و برای هر جلسه به خوبی آماده می‌شوند.</label>
+            <div class="scale" data-name="q1"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+          <div class="question"><label>مهارت‌های زبان انگلیسی فرزندم از زمان ثبت‌نام به طور محسوسی بهبود یافته است.</label>
+            <div class="scale" data-name="q2"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+          <div class="question"><label>کلاس‌ها برای فرزندم جذاب و انگیزه‌بخش هستند.</label>
+            <div class="scale" data-name="q3"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">۲. مدیریت و ارتباطات</div>
+          <div class="question"><label>کارکنان اداری پاسخگو و مفید هستند.</label>
+            <div class="scale" data-name="q4"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+          <div class="question"><label>اطلاعات روشن و به‌موقعی درباره پیشرفت فرزندم دریافت می‌کنم.</label>
+            <div class="scale" data-name="q5"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+          <div class="question"><label>فرآیندهای برنامه‌ریزی، ثبت‌نام و پرداخت شهریه ساده و روان هستند.</label>
+            <div class="scale" data-name="q6"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">۳. امکانات و محیط آموزشی</div>
+          <div class="question"><label>کلاس‌ها تمیز، راحت و مجهز هستند.</label>
+            <div class="scale" data-name="q7"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+          <div class="question"><label>منابع و مواد آموزشی ارائه‌شده از کیفیت مناسبی برخوردار هستند.</label>
+            <div class="scale" data-name="q8"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+          <div class="question"><label>آموزشگاه محیطی امن و حمایت‌کننده برای فرزندم فراهم می‌کند.</label>
+            <div class="scale" data-name="q9"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">۴. رضایت کلی</div>
+          <div class="question"><label>در مجموع از رستا آکادمی راضی هستم.</label>
+            <div class="scale" data-name="q10"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+          <div class="question"><label>رستا آکادمی را به سایر والدین توصیه می‌کنم.</label>
+            <div class="scale" data-name="q11"><button type="button" data-val="5">۵</button><button type="button" data-val="4">۴</button><button type="button" data-val="3">۳</button><button type="button" data-val="2">۲</button><button type="button" data-val="1">۱</button></div>
+            <div class="scale-labels"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>
+          </div>
+          <div class="question">
+            <label>لطفاً نظرات، پیشنهادات یا انتقادات خود را با ما در میان بگذارید:</label>
+            <textarea id="comments" placeholder="نظر شما برای ما بسیار ارزشمند است…"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="submit-area">
+        <button class="submit-btn" type="button" onclick="submitSurvey()">ارسال پرسشنامه</button>
+      </div>
+    </div>
+
+    <div class="thank-you" id="thank-you">
+      <div class="icon">✅</div>
+      <h2>از مشارکت شما سپاسگزاریم!</h2>
+      <p>پاسخ‌های شما با موفقیت ثبت شد. از اینکه وقت گذاشتید و به بهبود رستا آکادمی کمک کردید، صمیمانه متشکریم.</p>
+    </div>
+  </div>
+</div>
+
+<div id="admin-panel">
+  <div class="container">
+    <div class="admin-header">
+      <h2>پنل مدیریت — پرسشنامه رضایت والدین</h2>
+      <button class="back-btn" type="button" onclick="closeAdmin()">بازگشت به پرسشنامه</button>
+    </div>
+    <div class="admin-body" id="admin-body"></div>
+  </div>
+</div>
+
+<script>
+const PASS = 'rosta1234';
+const QKEYS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11'];
+const QLABELS = ['آمادگی معلمان','بهبود مهارت زبانی','جذابیت کلاس‌ها','پاسخگویی کارکنان','اطلاع‌رسانی پیشرفت','سادگی ثبت‌نام','کیفیت کلاس‌ها','کیفیت مواد آموزشی','امنیت محیط','رضایت کلی','توصیه به دیگران'];
+
+document.querySelectorAll('.scale').forEach(s => {
+  s.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      s.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+  });
+});
+
+async function submitSurvey() {
+  const level = document.getElementById('child-level').value;
+  const duration = document.getElementById('duration').value;
+  if (!level || !duration) { alert('لطفاً اطلاعات پاسخ‌دهنده را تکمیل کنید.'); return; }
+  let missing = false; const scores = {};
+  document.querySelectorAll('.scale').forEach(s => { const sel = s.querySelector('button.selected'); if (!sel) missing = true; else scores[s.dataset.name] = parseInt(sel.dataset.val); });
+  if (missing) { alert('لطفاً به تمام سوالات پاسخ دهید.'); return; }
+  const entry = { level, duration, scores, comment: document.getElementById('comments').value.trim(), date: new Date().toLocaleDateString('fa-IR') };
+  try { await window.storage.set('response:' + Date.now(), JSON.stringify(entry)); } catch(e) {}
+  document.getElementById('survey-form').style.display = 'none';
+  document.getElementById('thank-you').style.display = 'block';
+}
+
+function openLogin() { document.getElementById('login-overlay').classList.add('active'); document.getElementById('pwd-input').value = ''; document.getElementById('login-error').style.display = 'none'; setTimeout(() => document.getElementById('pwd-input').focus(), 100); }
+function closeLogin() { document.getElementById('login-overlay').classList.remove('active'); }
+function doLogin() { if (document.getElementById('pwd-input').value === PASS) { closeLogin(); showAdmin(); } else { document.getElementById('login-error').style.display = 'block'; } }
+function closeAdmin() { document.getElementById('admin-panel').style.display = 'none'; document.getElementById('survey-view').style.display = 'block'; }
+
+async function showAdmin() {
+  document.getElementById('survey-view').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'block';
+  const body = document.getElementById('admin-body');
+  body.innerHTML = '<p style="text-align:center;color:#aaa;padding:20px">در حال بارگذاری…</p>';
+  let responses = [];
+  try { const list = await window.storage.list('response:'); for (const key of list.keys) { try { const r = await window.storage.get(key); if (r) responses.push({key, data: JSON.parse(r.value)}); } catch(e) {} } } catch(e) {}
+  if (responses.length === 0) { body.innerHTML = '<div class="no-data">هنوز هیچ پاسخی ثبت نشده است.</div>'; return; }
+  const avgs = {};
+  QKEYS.forEach(k => { const vals = responses.map(r => r.data.scores[k]).filter(Boolean); avgs[k] = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : '-'; });
+  const overall = QKEYS.map(k => parseFloat(avgs[k])).filter(v=>!isNaN(v));
+  const overallAvg = overall.length ? (overall.reduce((a,b)=>a+b,0)/overall.length).toFixed(1) : '-';
+  let html = `<div class="stats-row"><div class="stat-card"><div class="num">${responses.length}</div><div class="lbl">تعداد پاسخ‌ها</div></div><div class="stat-card"><div class="num">${overallAvg}</div><div class="lbl">میانگین کلی (از ۵)</div></div></div><div class="avg-section"><h3>میانگین امتیازات هر سوال</h3>`;
+  QKEYS.forEach((k,i) => { const pct = avgs[k] !== '-' ? (parseFloat(avgs[k])/5*100) : 0; html += `<div class="avg-row"><div class="avg-label">${QLABELS[i]}</div><div class="avg-bar-wrap"><div class="avg-bar" style="width:${pct}%"></div></div><div class="avg-score">${avgs[k]}</div></div>`; });
+  html += `</div><div class="responses-section"><h3>پاسخ‌های فردی</h3>`;
+  responses.slice().reverse().forEach(({key, data}) => {
+    const badges = QKEYS.map((k,i) => `<span class="score-badge">${QLABELS[i]}: ${data.scores[k]}</span>`).join('');
+    html += `<div class="response-card"><div class="response-meta"><button class="delete-btn" type="button" onclick="deleteResponse('${key}')">✕</button><strong>${data.level}</strong> &nbsp;|&nbsp; ${data.duration} &nbsp;|&nbsp; ${data.date}</div><div class="response-scores">${badges}</div>${data.comment ? `<div class="response-comment">${data.comment}</div>` : ''}</div>`;
+  });
+  html += '</div>';
+  body.innerHTML = html;
+}
+
+async function deleteResponse(key) {
+  if (!confirm('این پاسخ حذف شود؟')) return;
+  try { await window.storage.delete(key); } catch(e) {}
+  showAdmin();
+}
+</script>
+</body>
+</html>
